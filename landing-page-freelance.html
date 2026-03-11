@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DevPro — Web Developer Freelance</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white: #ffffff;
+      --black: #0a0a0a;
+      --bg: #f4f1eb;
+      --accent: #ff5c1a;
+      --accent2: #1a1aff;
+      --card: #ffffff;
+      --muted: #6b6860;
+      --border: #e2ddd5;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* CURSOR */
+    .cursor {
+      width: 12px; height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9999;
+      transition: transform 0.15s ease;
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1.5px solid var(--accent);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9998;
+      transition: all 0.3s ease;
+      opacity: 0.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 20px 5%;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(244,241,235,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      animation: fadeDown 0.7s ease forwards;
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.4rem;
+      letter-spacing: -0.03em;
+      color: var(--black);
+    }
+    .logo span { color: var(--accent); }
+
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-size: 0.9rem; font-weight: 500;
+      color: var(--muted); text-decoration: none;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute;
+      bottom: -3px; left: 0; width: 0; height: 1.5px;
+      background: var(--accent); transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--black); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--black); color: var(--white);
+      padding: 10px 22px; border-radius: 100px;
+      font-size: 0.88rem; font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .nav-cta:hover { background: var(--accent); transform: scale(1.03); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      padding: 140px 5% 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--white); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 100px;
+      font-size: 0.8rem; color: var(--muted);
+      margin-bottom: 28px;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+    .hero-badge .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #22c55e;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 5.5vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    .hero h1 .line { display: block; }
+    .hero h1 .highlight {
+      color: var(--accent);
+      position: relative;
+      display: inline-block;
+    }
+    .hero h1 .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 4px; left: 0; right: 0;
+      height: 6px;
+      background: var(--accent);
+      opacity: 0.15;
+      border-radius: 2px;
+    }
+
+    .hero-desc {
+      margin-top: 24px;
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 480px;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+
+    .hero-actions {
+      margin-top: 36px;
+      display: flex; gap: 16px; align-items: center;
+      animation: fadeUp 0.7s 0.4s ease both;
+    }
+
+    .btn-primary {
+      background: var(--accent); color: var(--white);
+      padding: 14px 30px; border-radius: 100px;
+      font-size: 0.95rem; font-weight: 500;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(255,92,26,0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(255,92,26,0.4);
+    }
+
+    .btn-ghost {
+      color: var(--black); font-size: 0.95rem; font-weight: 500;
+      text-decoration: none;
+      display: flex; align-items: center; gap: 6px;
+      transition: gap 0.2s;
+    }
+    .btn-ghost:hover { gap: 12px; }
+
+    .hero-stats {
+      margin-top: 52px;
+      display: flex; gap: 40px;
+      animation: fadeUp 0.7s 0.5s ease both;
+    }
+    .stat-item {}
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem; font-weight: 800;
+      color: var(--black);
+    }
+    .stat-num span { color: var(--accent); }
+    .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+    /* HERO VISUAL */
+    .hero-visual {
+      position: relative;
+      animation: fadeUp 0.7s 0.35s ease both;
+    }
+
+    .hero-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+    }
+
+    .code-window {
+      background: #0f1117;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .code-topbar {
+      background: #1a1d27;
+      padding: 12px 16px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .dot-red { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+    .dot-yellow { width: 12px; height: 12px; border-radius: 50%; background: #febc2e; }
+    .dot-green { width: 12px; height: 12px; border-radius: 50%; background: #28c840; }
+    .code-filename { margin-left: 8px; font-size: 0.78rem; color: #6b7280; }
+
+    .code-body { padding: 20px; font-family: 'Courier New', monospace; font-size: 0.8rem; line-height: 1.7; }
+    .c-gray { color: #6b7280; }
+    .c-blue { color: #60a5fa; }
+    .c-green { color: #34d399; }
+    .c-orange { color: #fb923c; }
+    .c-purple { color: #c084fc; }
+    .c-white { color: #f9fafb; }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 2px; height: 14px;
+      background: var(--accent);
+      animation: blink 1s infinite;
+      vertical-align: middle;
+    }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+
+    .floating-badge {
+      position: absolute;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 18px;
+      display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+      font-size: 0.82rem; font-weight: 500;
+    }
+    .fb1 { top: -20px; right: -20px; animation: float 3s ease-in-out infinite; }
+    .fb2 { bottom: -20px; left: -20px; animation: float 3s 1.5s ease-in-out infinite; }
+    .fb-icon { font-size: 1.3rem; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* SERVICES */
+    .section { padding: 100px 5%; }
+    .section-label {
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 800; letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .section-sub {
+      margin-top: 16px; max-width: 560px;
+      font-size: 1rem; color: var(--muted); line-height: 1.7;
+    }
+
+    .services-grid {
+      margin-top: 60px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      cursor: default;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px; background: var(--accent);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+      border-color: transparent;
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-icon {
+      width: 52px; height: 52px;
+      background: var(--bg);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+    .service-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.15rem; font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .service-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+    .service-price {
+      margin-top: 20px; padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-family: 'Syne', sans-serif;
+      font-weight: 700; font-size: 1.1rem;
+    }
+    .service-price span { color: var(--muted); font-size: 0.8rem; font-weight: 400; font-family: 'DM Sans', sans-serif; }
+
+    /* PORTFOLIO */
+    .portfolio-bg { background: var(--black); color: var(--white); }
+    .portfolio-bg .section-label { color: #ff7a47; }
+    .portfolio-bg .section-title { color: var(--white); }
+    .portfolio-bg .section-sub { color: #9ca3af; }
+
+    .portfolio-grid {
+      margin-top: 60px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .portfolio-item {
+      border-radius: 20px; overflow: hidden;
+      position: relative; cursor: pointer;
+      border: 1px solid #1f2937;
+    }
+    .portfolio-thumb {
+      height: 220px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      transition: transform 0.4s;
+    }
+    .pt1 { background: linear-gradient(135deg, #1a1aff22, #1a1aff44); }
+    .pt2 { background: linear-gradient(135deg, #ff5c1a22, #ff5c1a44); }
+    .pt3 { background: linear-gradient(135deg, #22c55e22, #22c55e44); }
+    .pt4 { background: linear-gradient(135deg, #a855f722, #a855f744); }
+
+    .portfolio-item:hover .portfolio-thumb { transform: scale(1.05); }
+
+    .portfolio-info {
+      padding: 20px;
+      background: #111827;
+    }
+    .portfolio-info h4 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700; font-size: 1rem;
+    }
+    .portfolio-info p { font-size: 0.82rem; color: #6b7280; margin-top: 4px; }
+    .portfolio-tags { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .tag {
+      padding: 4px 12px; border-radius: 100px;
+      font-size: 0.72rem; font-weight: 500;
+      background: #1f2937; color: #9ca3af;
+    }
+
+    /* TESTIMONIALS */
+    .testi-grid {
+      margin-top: 60px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .testi-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      transition: transform 0.3s;
+    }
+    .testi-card:hover { transform: translateY(-4px); }
+
+    .stars { color: #f59e0b; font-size: 0.9rem; margin-bottom: 16px; }
+    .testi-text { font-size: 0.92rem; color: #374151; line-height: 1.7; font-style: italic; }
+    .testi-author { margin-top: 20px; display: flex; align-items: center; gap: 12px; }
+    .author-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      background: var(--bg);
+    }
+    .author-name { font-weight: 600; font-size: 0.9rem; }
+    .author-role { font-size: 0.78rem; color: var(--muted); }
+
+    /* PRICING */
+    .pricing-grid {
+      margin-top: 60px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .pricing-card {
+      border-radius: 24px;
+      padding: 36px;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      position: relative;
+      transition: transform 0.3s;
+    }
+    .pricing-card:hover { transform: translateY(-6px); }
+    .pricing-card.featured {
+      background: var(--black);
+      border-color: var(--black);
+      color: var(--white);
+    }
+    .featured-badge {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: white;
+      padding: 4px 16px; border-radius: 100px;
+      font-size: 0.75rem; font-weight: 600;
+    }
+    .pricing-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700; font-size: 1rem; margin-bottom: 8px;
+    }
+    .pricing-card.featured .pricing-name { color: #9ca3af; }
+    .pricing-price {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.5rem; font-weight: 800;
+      line-height: 1;
+    }
+    .pricing-price small { font-size: 1rem; font-weight: 400; }
+    .pricing-period { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+    .pricing-card.featured .pricing-period { color: #6b7280; }
+
+    .pricing-divider {
+      height: 1px; background: var(--border);
+      margin: 24px 0;
+    }
+    .pricing-card.featured .pricing-divider { background: #1f2937; }
+
+    .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .pricing-features li {
+      font-size: 0.88rem; color: #374151;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .pricing-card.featured .pricing-features li { color: #d1d5db; }
+    .check { color: #22c55e; font-size: 1rem; }
+
+    .pricing-btn {
+      margin-top: 28px; display: block; text-align: center;
+      padding: 13px; border-radius: 100px;
+      font-weight: 500; font-size: 0.9rem;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .pricing-btn-outline {
+      border: 1.5px solid var(--border); color: var(--black);
+    }
+    .pricing-btn-outline:hover { border-color: var(--black); }
+    .pricing-btn-filled {
+      background: var(--accent); color: var(--white);
+      box-shadow: 0 4px 20px rgba(255,92,26,0.35);
+    }
+    .pricing-btn-filled:hover { box-shadow: 0 8px 30px rgba(255,92,26,0.5); }
+
+    /* CTA */
+    .cta-section {
+      margin: 0 5% 100px;
+      background: var(--black);
+      border-radius: 28px;
+      padding: 80px 60px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 40px;
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute; top: -60px; right: -60px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,92,26,0.25), transparent 70%);
+    }
+
+    .cta-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 800; letter-spacing: -0.03em;
+      color: var(--white); line-height: 1.15;
+    }
+    .cta-title span { color: var(--accent); }
+    .cta-sub { margin-top: 12px; color: #6b7280; font-size: 0.95rem; }
+    .cta-actions { flex-shrink: 0; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+    .wa-btn {
+      background: #22c55e; color: white;
+      padding: 14px 30px; border-radius: 100px;
+      font-size: 0.95rem; font-weight: 500;
+      text-decoration: none;
+      display: flex; align-items: center; gap: 8px;
+      white-space: nowrap;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(34,197,94,0.35);
+    }
+    .wa-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(34,197,94,0.45); }
+    .cta-note { font-size: 0.78rem; color: #4b5563; }
+
+    /* FOOTER */
+    footer {
+      background: #0f0f0f;
+      color: #6b7280;
+      padding: 40px 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.85rem;
+    }
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.2rem;
+      color: white;
+    }
+    .footer-logo span { color: var(--accent); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { color: #6b7280; text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: white; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 120px; }
+      .hero-visual { display: none; }
+      .services-grid, .testi-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .cta-section { flex-direction: column; padding: 50px 30px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Dev<span>Pro</span></div>
+    <ul class="nav-links">
+      <li><a href="#services">Layanan</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#testimonials">Testimoni</a></li>
+      <li><a href="#pricing">Harga</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Hubungi Saya</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Tersedia untuk proyek baru
+      </div>
+      <h1>
+        <span class="line">Website</span>
+        <span class="line"><span class="highlight">Profesional</span></span>
+        <span class="line">untuk Bisnis</span>
+        <span class="line">Anda 🚀</span>
+      </h1>
+      <p class="hero-desc">
+        Saya membantu bisnis dan brand tumbuh secara online dengan website yang cepat, modern, dan konversi tinggi. Pengalaman 5+ tahun di bidang web development.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Mulai Proyek →</a>
+        <a href="#portfolio" class="btn-ghost">Lihat Portfolio <span>↓</span></a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">50<span>+</span></div>
+          <div class="stat-label">Proyek Selesai</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">40<span>+</span></div>
+          <div class="stat-label">Klien Puas</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">5<span>★</span></div>
+          <div class="stat-label">Rating Rata-rata</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="code-window">
+          <div class="code-topbar">
+            <div class="dot-red"></div>
+            <div class="dot-yellow"></div>
+            <div class="dot-green"></div>
+            <span class="code-filename">index.jsx</span>
+          </div>
+          <div class="code-body">
+            <div><span class="c-blue">import</span> <span class="c-white">React</span> <span class="c-blue">from</span> <span class="c-green">'react'</span></div>
+            <div><span class="c-blue">import</span> <span class="c-white">{ useState }</span> <span class="c-blue">from</span> <span class="c-green">'react'</span></div>
+            <br>
+            <div><span class="c-purple">const</span> <span class="c-blue">App</span> <span class="c-white">= () => {</span></div>
+            <div>&nbsp;&nbsp;<span class="c-purple">const</span> <span class="c-white">[data, setData] =</span></div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-blue">useState</span><span class="c-white">(</span><span class="c-green">'Hello!'</span><span class="c-white">)</span></div>
+            <br>
+            <div>&nbsp;&nbsp;<span class="c-blue">return</span> <span class="c-white">(</span></div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-orange">&lt;div</span> <span class="c-blue">className</span><span class="c-white">=</span><span class="c-green">"app"</span><span class="c-orange">&gt;</span></div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-orange">&lt;h1&gt;</span><span class="c-white">{data}</span><span class="c-orange">&lt;/h1&gt;</span></div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-orange">&lt;/div&gt;</span></div>
+            <div>&nbsp;&nbsp;<span class="c-white">)</span></div>
+            <div><span class="c-white">}</span><span class="typing-cursor"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="floating-badge fb1">
+        <span class="fb-icon">⚡</span>
+        <div>
+          <div style="font-weight:600;font-size:0.85rem;">PageSpeed 98</div>
+          <div style="font-size:0.72rem;color:var(--muted)">Google Core Web Vitals</div>
+        </div>
+      </div>
+      <div class="floating-badge fb2">
+        <span class="fb-icon">✅</span>
+        <div>
+          <div style="font-weight:600;font-size:0.85rem;">Proyek Selesai</div>
+          <div style="font-size:0.72rem;color:var(--muted)">Tepat waktu & on-budget</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="section-label">Layanan</div>
+    <h2 class="section-title reveal">Solusi digital<br>yang saya tawarkan</h2>
+    <p class="section-sub reveal">Dari landing page sederhana hingga aplikasi web kompleks — semua dikerjakan dengan standar kode terbaik.</p>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">🌐</div>
+        <h3>Landing Page</h3>
+        <p>Halaman promosi yang dioptimalkan untuk konversi tinggi dengan desain modern dan loading super cepat.</p>
+        <div class="service-price">Mulai Rp 500rb <span>/ proyek</span></div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🛍️</div>
+        <h3>Toko Online</h3>
+        <p>Website e-commerce lengkap dengan katalog produk, keranjang belanja, dan integrasi payment gateway.</p>
+        <div class="service-price">Mulai Rp 2jt <span>/ proyek</span></div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">⚙️</div>
+        <h3>Web App Custom</h3>
+        <p>Aplikasi web sesuai kebutuhan bisnis Anda — dashboard, sistem manajemen, dan lainnya.</p>
+        <div class="service-price">Mulai Rp 5jt <span>/ proyek</span></div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📱</div>
+        <h3>Responsive Design</h3>
+        <p>Website tampil sempurna di semua perangkat — desktop, tablet, maupun smartphone.</p>
+        <div class="service-price">Termasuk <span>/ semua paket</span></div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🔍</div>
+        <h3>SEO Optimization</h3>
+        <p>Optimalkan website agar mudah ditemukan di Google dan meningkatkan traffic organik.</p>
+        <div class="service-price">Mulai Rp 300rb <span>/ bulan</span></div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🛠️</div>
+        <h3>Maintenance & Support</h3>
+        <p>Layanan pemeliharaan rutin agar website selalu update, aman, dan berjalan optimal.</p>
+        <div class="service-price">Mulai Rp 200rb <span>/ bulan</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="section portfolio-bg" id="portfolio">
+    <div class="section-label">Portfolio</div>
+    <h2 class="section-title reveal">Hasil karya terbaik<br>yang pernah dibuat</h2>
+    <p class="section-sub reveal">Setiap proyek dikerjakan dengan dedikasi penuh untuk mencapai hasil terbaik.</p>
+
+    <div class="portfolio-grid">
+      <div class="portfolio-item reveal">
+        <div class="portfolio-thumb pt1">🛒</div>
+        <div class="portfolio-info">
+          <h4>TokoBaju.id — E-Commerce Fashion</h4>
+          <p>Platform belanja online dengan 10.000+ produk</p>
+          <div class="portfolio-tags">
+            <span class="tag">React</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">MongoDB</span>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal">
+        <div class="portfolio-thumb pt2">🍕</div>
+        <div class="portfolio-info">
+          <h4>RestoApp — Sistem POS Restoran</h4>
+          <p>Dashboard manajemen order & kasir realtime</p>
+          <div class="portfolio-tags">
+            <span class="tag">Vue.js</span>
+            <span class="tag">Laravel</span>
+            <span class="tag">MySQL</span>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal">
+        <div class="portfolio-thumb pt3">💼</div>
+        <div class="portfolio-info">
+          <h4>KantorKu — HR Management System</h4>
+          <p>Sistem absensi & penggajian karyawan</p>
+          <div class="portfolio-tags">
+            <span class="tag">Next.js</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">Tailwind</span>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-item reveal">
+        <div class="portfolio-thumb pt4">🎓</div>
+        <div class="portfolio-info">
+          <h4>EduLearn — Platform Kursus Online</h4>
+          <p>LMS dengan 500+ kursus dan 20.000 siswa</p>
+          <div class="portfolio-tags">
+            <span class="tag">React</span>
+            <span class="tag">Express</span>
+            <span class="tag">Redis</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section" id="testimonials">
+    <div class="section-label">Testimoni</div>
+    <h2 class="section-title reveal">Kata mereka<br>tentang saya</h2>
+    <p class="section-sub reveal">Kepuasan klien adalah prioritas utama saya.</p>
+
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Hasil websitenya luar biasa! Loading cepat, desain modern, dan tim sangat responsif. Penjualan online kami naik 3x lipat setelah pakai website baru."</p>
+        <div class="testi-author">
+          <div class="author-avatar">👩</div>
+          <div>
+            <div class="author-name">Sarah Wijaya</div>
+            <div class="author-role">Owner, TokoBaju.id</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Profesional banget! Deadline selalu tepat waktu dan hasilnya melebihi ekspektasi. Sistem POS-nya membantu operasional restoran kami jadi lebih efisien."</p>
+        <div class="testi-author">
+          <div class="author-avatar">👨</div>
+          <div>
+            <div class="author-name">Budi Santoso</div>
+            <div class="author-role">CEO, RestoApp</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Recommended banget! Komunikasi lancar, revisi unlimited, dan yang paling penting hasilnya bagus. Akan pakai jasanya lagi untuk proyek berikutnya."</p>
+        <div class="testi-author">
+          <div class="author-avatar">👩‍💼</div>
+          <div>
+            <div class="author-name">Rina Putri</div>
+            <div class="author-role">HRD Manager, KantorKu</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section" id="pricing" style="background:#f9f7f2;">
+    <div class="section-label">Harga</div>
+    <h2 class="section-title reveal">Paket yang transparan<br>& terjangkau</h2>
+    <p class="section-sub reveal">Tanpa biaya tersembunyi. Harga sudah termasuk revisi dan support.</p>
+
+    <div class="pricing-grid">
+      <div class="pricing-card reveal">
+        <div class="pricing-name">Starter</div>
+        <div class="pricing-price">Rp 500rb</div>
+        <div class="pricing-period">per proyek</div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span> Landing Page 1 halaman</li>
+          <li><span class="check">✓</span> Responsive design</li>
+          <li><span class="check">✓</span> 3x revisi</li>
+          <li><span class="check">✓</span> Selesai 3-5 hari</li>
+          <li><span class="check">✓</span> Free domain 1 tahun</li>
+        </ul>
+        <a href="#contact" class="pricing-btn pricing-btn-outline">Pilih Starter</a>
+      </div>
+
+      <div class="pricing-card featured reveal">
+        <div class="featured-badge">Paling Populer</div>
+        <div class="pricing-name">Professional</div>
+        <div class="pricing-price">Rp 2jt</div>
+        <div class="pricing-period">per proyek</div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span> Website multi-halaman</li>
+          <li><span class="check">✓</span> CMS / Admin panel</li>
+          <li><span class="check">✓</span> Revisi unlimited</li>
+          <li><span class="check">✓</span> Selesai 7-14 hari</li>
+          <li><span class="check">✓</span> SEO dasar</li>
+          <li><span class="check">✓</span> Support 1 bulan</li>
+        </ul>
+        <a href="#contact" class="pricing-btn pricing-btn-filled">Pilih Professional</a>
+      </div>
+
+      <div class="pricing-card reveal">
+        <div class="pricing-name">Enterprise</div>
+        <div class="pricing-price">Custom</div>
+        <div class="pricing-period">sesuai kebutuhan</div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span> Web App custom</li>
+          <li><span class="check">✓</span> Integrasi API & database</li>
+          <li><span class="check">✓</span> Revisi unlimited</li>
+          <li><span class="check">✓</span> Timeline fleksibel</li>
+          <li><span class="check">✓</span> SEO lanjutan</li>
+          <li><span class="check">✓</span> Support 3 bulan</li>
+        </ul>
+        <a href="#contact" class="pricing-btn pricing-btn-outline">Diskusi Dulu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-section" id="contact">
+    <div>
+      <h2 class="cta-title">Siap memulai<br>proyek <span>Anda?</span></h2>
+      <p class="cta-sub">Konsultasi gratis, tanpa komitmen. Ceritakan kebutuhan Anda.</p>
+    </div>
+    <div class="cta-actions">
+      <a href="https://wa.me/628123456789?text=Halo,%20saya%20ingin%20konsultasi%20proyek%20website" class="wa-btn" target="_blank">
+        💬 Chat WhatsApp
+      </a>
+      <span class="cta-note">Biasanya membalas dalam 1 jam</span>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Dev<span>Pro</span></div>
+    <div>© 2024 DevPro. Semua hak dilindungi.</div>
+    <div class="footer-links">
+      <a href="#services">Layanan</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Kontak</a>
+    </div>
+  </footer>
+
+  <script>
+    // Custom Cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx - 6 + 'px';
+      cursor.style.top = my - 6 + 'px';
+    });
+
+    function animateRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx - 18 + 'px';
+      ring.style.top = ry - 18 + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.transform = 'scale(2)';
+        ring.style.transform = 'scale(1.5)';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.transform = 'scale(1)';
+        ring.style.transform = 'scale(1)';
+      });
+    });
+
+    // Scroll Reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
